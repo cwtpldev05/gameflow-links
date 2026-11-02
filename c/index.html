@@ -78,6 +78,10 @@
   const playUrl = 'https://play.google.com/store/apps/details?id=' + PACKAGE + '&referrer=' + encodeURIComponent(referrer);
   const android = /Android/i.test(navigator.userAgent);
   const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // Coarse device shape, matching the app's: platform + screen size in points, smaller side first. With the
+  // network it tells apart phones that share a public IP (mobile carriers, offices).
+  const dim = [Math.round(Math.min(screen.width, screen.height)), Math.round(Math.max(screen.width, screen.height))];
+  const device = (android ? 'android' : ios ? 'ios' : 'other') + ':' + dim[0] + 'x' + dim[1];
   // Android: opens GameFlow if installed, otherwise the Play Store with the challenge in the install referrer.
   const intentUrl = 'intent://' + path + '#Intent;scheme=gameflow;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
 
@@ -97,7 +101,7 @@
   const recorded = fetch(SUPABASE_URL + '/rest/v1/rpc/record_link_click', {
     method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
     headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ p_challenge_id: id, p_claim_token: k }),
+    body: JSON.stringify({ p_challenge_id: id, p_claim_token: k, p_device: device }),
   }).catch(() => undefined);
   const settle = Promise.race([recorded, new Promise((r) => setTimeout(r, 1200))]);
   if (android) settle.then(() => { location.href = intentUrl; });
