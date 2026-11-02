@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>You’ve been challenged · GameFlow</title>
+<meta name="description" content="A friend sent you a game and a score to beat. Same game, same build they played.">
+<meta property="og:title" content="You’ve been challenged on GameFlow">
+<meta property="og:description" content="A friend sent you a game and a score to beat. Tap to play.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://dwmbtxeejywhnoijqsqs.supabase.co; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap">
+<style>
+  /* GameFlow tokens (docs/GameFlow2.pdf): dark ground, lime action, purple opponent. */
+  :root { --ground:#0B0B0F; --surface:#17171F; --text:#F7F7FA; --muted:#A3A3B5; --lime:#C6FF4D; --purple:#9B7BFF; --on-accent:#0B0B0F;
+          --display:"Space Grotesk", system-ui, sans-serif; --body:Inter, system-ui, sans-serif; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--ground); color:var(--text); font-family:var(--body); }
+  body { min-height:100svh; display:flex; flex-direction:column; justify-content:space-between; gap:24px;
+         padding:max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+         max-width:440px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:10px; font-family:var(--display); font-weight:700; font-size:20px; }
+  .brand i { width:32px; height:32px; border-radius:10px; background:var(--lime); display:grid; place-items:center; font-style:normal; color:var(--on-accent); }
+  .brand b { color:var(--lime); }
+  .card { background:var(--surface); border:2px solid var(--purple); border-radius:20px; padding:24px; box-shadow:6px 6px 0 var(--purple); display:grid; gap:12px; }
+  .badge { width:56px; height:56px; border-radius:14px; background:var(--lime); color:var(--on-accent); display:grid; place-items:center; font-size:28px; }
+  h1 { font-family:var(--display); font-size:28px; line-height:1.1; margin:0; text-wrap:balance; }
+  p { margin:0; color:var(--muted); line-height:1.5; }
+  .actions { display:grid; gap:12px; }
+  .btn { display:flex; align-items:center; justify-content:center; min-height:56px; border-radius:16px; font-family:var(--display); font-weight:700; font-size:18px; text-decoration:none; border:2px solid transparent; }
+  .primary { background:var(--lime); color:var(--on-accent); box-shadow:4px 4px 0 var(--purple); }
+  .secondary { border-color:var(--text); color:var(--text); }
+  .btn:focus-visible { outline:3px solid var(--lime); outline-offset:3px; }
+  .fine { font-size:13px; text-align:center; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+  <div class="brand"><i>▶</i><span>Game<b>Flow</b></span></div>
+
+  <main class="card">
+    <div class="badge" aria-hidden="true">⚡</div>
+    <h1>You’ve been challenged</h1>
+    <p id="body">A friend sent you a game and a score to beat. Same game, same build they played.</p>
+    <p id="broken" hidden>This link is incomplete. Ask your friend to send it again.</p>
+  </main>
+
+  <div class="actions" id="actions">
+    <a class="btn primary" id="open" href="#">Open in GameFlow</a>
+    <a class="btn secondary" id="get" href="#">Get GameFlow</a>
+    <p class="fine" id="note">New to GameFlow? Your challenge waits through the install.</p>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+  const SUPABASE_URL = 'https://dwmbtxeejywhnoijqsqs.supabase.co';
+  // The public anon key (role "anon"): the same one every app install ships. It can only call what is
+  // granted to anon; record_link_click stores a hashed network + challenge for 2 hours.
+  const ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR3bWJ0eGVlanl3aG5vaWpxc3FzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxNjY2NDQsImV4cCI6MjEwODc0MjY0NH0.Su9JKV-91axxnzdtKQLjp2RTWOxoK2Pe3RtHSYaFxIk';
+  const PACKAGE = 'gg.gameflow.app';
+
+  const q = new URLSearchParams(location.search);
+  const id = /^ch_[0-9A-Z]{6}$/.test(q.get('id') || '') ? q.get('id') : null;
+  const k = /^[0-9a-f]{24}$/.test(q.get('k') || '') ? q.get('k') : null;
+  const $ = (s) => document.getElementById(s);
+
+  if (!id) {
+    $('body').hidden = true; $('broken').hidden = false; $('actions').hidden = true;
+    return;
+  }
+
+  const path = 'challenge/' + id + (k ? '?k=' + k : '');
+  const appUrl = 'gameflow://' + path;
+  const referrer = 'challenge=' + id + (k ? '&k=' + k : '');
+  const playUrl = 'https://play.google.com/store/apps/details?id=' + PACKAGE + '&referrer=' + encodeURIComponent(referrer);
+  const android = /Android/i.test(navigator.userAgent);
+  const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  // Android: opens GameFlow if installed, otherwise the Play Store with the challenge in the install referrer.
+  const intentUrl = 'intent://' + path + '#Intent;scheme=gameflow;package=' + PACKAGE + ';S.browser_fallback_url=' + encodeURIComponent(playUrl) + ';end';
+
+  $('open').href = android ? intentUrl : appUrl;
+  if (android) {
+    $('get').href = playUrl;
+  } else if (ios) {
+    $('get').hidden = true;
+    $('note').textContent = 'GameFlow for iPhone is coming soon. Installed already? Tap Open in GameFlow.';
+  } else {
+    $('open').hidden = true;
+    $('get').hidden = true;
+    $('note').textContent = 'Open this link on your phone to play.';
+  }
+
+  // Remember the click for the install flow, then hand over to the app. Never wait long on the network.
+  const recorded = fetch(SUPABASE_URL + '/rest/v1/rpc/record_link_click', {
+    method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer',
+    headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_challenge_id: id, p_claim_token: k }),
+  }).catch(() => undefined);
+  const settle = Promise.race([recorded, new Promise((r) => setTimeout(r, 1200))]);
+  if (android) settle.then(() => { location.href = intentUrl; });
+})();
+</script>
+</body>
+</html>
