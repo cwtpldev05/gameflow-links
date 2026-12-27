@@ -1,4 +1,3 @@
 # The Download button points at /download. Change ONLY this line when the store listings are live
 # (Play first, then App Store); the page and shared links never change.
 /download  https://dl.taptapp.in/gameflow-latest.apk  302
-/privacy   /privacy.html   200
