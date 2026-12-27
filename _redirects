@@ -3,3 +3,4 @@
 # Not live yet: the home page shows "Coming soon" until the APK is hosted. Then restore the button
 # (href="/download") and use:  /download  https://dl.taptapp.in/gameflow-latest.apk  302
 /download  /  302
+/about  /  301

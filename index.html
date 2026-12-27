@@ -4,29 +4,169 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GameFlow: swipe, play, challenge friends</title>
-<meta name="description" content="A vertical feed of quick mini-games. Play in a swipe, then challenge your friends.">
+<meta name="description" content="GameFlow is a vertical feed of quick mini-games. Play a game in seconds, then challenge a friend on the exact same game and see who wins.">
+<meta property="og:title" content="GameFlow: swipe, play, challenge friends">
+<meta property="og:description" content="100+ quick mini-games in a swipeable feed. Beat your best, then send a challenge.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taptapp.in/">
 <style>
-:root{color-scheme:dark}
+:root{color-scheme:dark;--ground:#0B0B0F;--surface:#17171F;--raised:#20202B;--text:#F7F7FA;--muted:#A3A3B5;--lime:#C6FF4D;--purple:#9B7BFF;--cyan:#59D8FF;--hair:rgba(255,255,255,.12)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#0B0B0F;color:#F7F7FA;font:16px/1.5 system-ui,sans-serif;text-align:center}
-main{max-width:460px}
-h1{font-size:44px;line-height:1.1;margin:0 0 12px}
-p{color:#B9B9C6;margin:0 0 28px}
-.btn{display:inline-block;background:#C6FF4D;color:#0B0B0F;font-weight:700;padding:16px 32px;border-radius:999px;text-decoration:none;font-size:18px}
-.btn.off{background:#2A2A33;color:#B9B9C6;cursor:default}
-.btn:focus-visible{outline:3px solid #F7F7FA;outline-offset:3px}
-small{display:block;margin-top:20px;color:#8A8A99}
-footer{margin-top:40px;font-size:13px}
-footer a{color:#8A8A99}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.15;margin:0}
+a{color:var(--cyan)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:700 22px "Space Grotesk",Inter,system-ui,sans-serif;color:var(--text);text-decoration:none}
+.logo b{color:var(--lime)}
+.pill{display:inline-block;background:var(--lime);color:var(--ground);font-weight:700;padding:10px 20px;border-radius:999px;text-decoration:none;font-size:15px}
+.pill.off{background:var(--raised);color:var(--muted)}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(36px,7vw,64px);letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero p{color:var(--muted);max-width:620px;margin:18px auto 28px;font-size:18px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.badge{border:1px solid var(--hair);border-radius:999px;padding:6px 14px;font-size:14px;color:var(--muted)}
+section{padding:56px 0;border-top:1px solid var(--hair)}
+section>.wrap>h2,.two h2{font-size:clamp(26px,4.5vw,38px);margin-bottom:10px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 32px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:22px}
+.card h3{font-size:20px;margin:10px 0 6px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--lime);color:var(--ground);font-weight:700;font-size:18px}
+.num.p{background:var(--purple)}.num.c{background:var(--cyan)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:var(--raised);border-radius:999px;padding:8px 16px;font-size:15px}
+.chip.l{outline:1px solid var(--lime)}.chip.p{outline:1px solid var(--purple)}.chip.c{outline:1px solid var(--cyan)}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.tiers{display:grid;gap:12px;grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.tiers{grid-template-columns:1fr}}
+.tier{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:16px;text-align:center}
+.tier b{display:block;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:18px}
+.tier span{color:var(--muted);font-size:14px}
+details{background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:10px 0 0}
+.cta{text-align:center}
+.cta p{color:var(--muted);margin:10px 0 24px}
+footer{padding:36px 0 48px;border-top:1px solid var(--hair);color:var(--muted);font-size:14px;text-align:center}
+footer a{color:var(--muted)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--text);outline-offset:3px;border-radius:8px}
 </style>
 </head>
 <body>
-<main>
-  <h1>GameFlow</h1>
-  <p>Swipe through quick mini-games, beat your best, then challenge your friends.</p>
-  <span class="btn off" role="button" aria-disabled="true">Coming soon</span>
-  <small>The Android app is on its way. Check back soon.</small>
-  <footer><a href="/about">How it works</a> &middot; <a href="/privacy">Privacy</a></footer>
-</main>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="/">Game<b>Flow</b></a>
+    <span class="pill off" role="button" aria-disabled="true">Coming soon</span>
+  </header>
+
+  <div class="hero">
+    <h1>A feed of games.<br><em>Swipe. Play. Challenge.</em></h1>
+    <p>GameFlow is like a short-video feed, but every card is a game you can play right now. Beat your best in under a minute, then send a friend the exact same game and see who wins.</p>
+    <div class="badges">
+      <span class="badge">100+ mini-games</span>
+      <span class="badge">Play as a guest</span>
+      <span class="badge">Challenge on WhatsApp, Instagram, Telegram</span>
+    </div>
+  </div>
+</div>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">No menus to dig through, no lobby to wait in. You open the app and you are already playing.</p>
+    <div class="grid">
+      <div class="card"><span class="num">1</span><h3>Swipe to find a game</h3><p>The home feed is endless and vertical. Swipe up for the next game, down to go back. Each card plays instantly.</p></div>
+      <div class="card"><span class="num p">2</span><h3>Play a quick run</h3><p>Games are short and easy to pick up. Choose Learning, Classic or Challenging and go for a high score.</p></div>
+      <div class="card"><span class="num c">3</span><h3>Challenge a friend</h3><p>After a run, send your score as a challenge. Share it in the app, or over WhatsApp, Instagram, Telegram or a copied link.</p></div>
+      <div class="card"><span class="num">4</span><h3>Beat it, then rematch</h3><p>Your friend opens the link, plays the same game, and the scores are compared. Loser asks for a rematch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <h2>What you get</h2>
+    <p class="lead">Built around quick play and playing with people you know.</p>
+    <div class="grid">
+      <div class="card"><h3>Instant-play feed</h3><p>Home has a For You feed and a Friends feed. Games start straight away inside the app, nothing extra to download.</p></div>
+      <div class="card"><h3>Fair challenges</h3><p>Every challenge locks the exact game and its version. Both players face the same rules, so the best score actually wins.</p></div>
+      <div class="card"><h3>Chat in Inbox</h3><p>Talk to friends and keep your challenges in one place. Send a challenge in a conversation, or start a rematch right there.</p></div>
+      <div class="card"><h3>Explore</h3><p>Want something specific? Browse and search the whole catalogue instead of swiping.</p></div>
+      <div class="card"><h3>Your profile</h3><p>Your best scores, your games and your settings in one tab. Pick a light or dark look, or follow your phone.</p></div>
+      <div class="card"><h3>Notifications</h3><p>Get a push when a friend challenges you or answers yours, so a challenge never goes cold.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <h2>Games for everyone</h2>
+    <p class="lead">A growing catalogue of arcade, puzzle, board and reflex games. Some are classics, many are made with Indian streets, snacks and traditions in mind.</p>
+    <div class="chips" aria-label="A few of the games">
+      <span class="chip l">Auto Rickshaw Rush</span><span class="chip p">Chai Order Rush</span><span class="chip c">Carrom Flick</span>
+      <span class="chip l">Bagh-Chal</span><span class="chip p">Dashavatar Ganjifa</span><span class="chip c">Diya Dash</span>
+      <span class="chip l">Dabba Delivery</span><span class="chip p">Chor Police Run</span><span class="chip c">Dhaaga Suljhao</span>
+      <span class="chip l">Air Hockey</span><span class="chip p">Drift King</span><span class="chip c">Drop Four</span>
+      <span class="chip l">Sudoku</span><span class="chip p">Bubble Blitz</span><span class="chip c">Cosmic Merge</span>
+      <span class="chip l">Bottle Flip</span><span class="chip p">Domino Chain</span><span class="chip c">Cluck Crossing</span>
+    </div>
+    <p class="lead" style="margin-top:20px">...and many more, with new ones added all the time.</p>
+  </div>
+</section>
+
+<section id="levels">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Play your way</h2>
+        <p class="lead">Every game has three difficulty levels. Your best score, level and challenges are kept separately for each, so a Learning win never counts against a Challenging one.</p>
+      </div>
+      <div class="tiers">
+        <div class="tier"><b>Learning</b><span>Slower and gentler</span></div>
+        <div class="tier"><b>Classic</b><span>The standard game</span></div>
+        <div class="tier"><b>Challenging</b><span>Faster and tougher</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="two">
+      <div>
+        <h2>Start in seconds</h2>
+        <p class="lead">Jump in as a guest and play right away. When you want to challenge friends outside the app, sign in with Google, Apple or email and your progress comes with you.</p>
+      </div>
+      <div class="card"><h3>Safe by design</h3><p>Scores are recorded by the server, not by the game on your phone, so they cannot be faked. Games run in a sandbox with no access to your account.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <details><summary>Do I need an account to play?</summary><p>No. You can play as a guest. You will need to sign in to send a challenge outside the app, for example on WhatsApp.</p></details>
+    <details><summary>My friend does not have the app. What happens?</summary><p>The link opens a page that takes them to the app. Once they install it, the challenge is waiting for them.</p></details>
+    <details><summary>Which phones does it run on?</summary><p>Android first, through a direct download on this site. The Google Play Store and iPhone versions are planned.</p></details>
+    <details><summary>When can I download it?</summary><p>Soon. The download button on this page will switch on as soon as the app is ready to install.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Ready when you are</h2>
+    <p>The Android app is on its way.</p>
+    <span class="pill off" role="button" aria-disabled="true">Coming soon</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><a href="/privacy">Privacy</a> &middot; <span>&copy; GameFlow</span></div>
+</footer>
 </body>
 </html>
