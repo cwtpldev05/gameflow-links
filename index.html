@@ -13,6 +13,7 @@ main{max-width:460px}
 h1{font-size:44px;line-height:1.1;margin:0 0 12px}
 p{color:#B9B9C6;margin:0 0 28px}
 .btn{display:inline-block;background:#C6FF4D;color:#0B0B0F;font-weight:700;padding:16px 32px;border-radius:999px;text-decoration:none;font-size:18px}
+.btn.off{background:#2A2A33;color:#B9B9C6;cursor:default}
 .btn:focus-visible{outline:3px solid #F7F7FA;outline-offset:3px}
 small{display:block;margin-top:20px;color:#8A8A99}
 footer{margin-top:40px;font-size:13px}
@@ -23,8 +24,8 @@ footer a{color:#8A8A99}
 <main>
   <h1>GameFlow</h1>
   <p>Swipe through quick mini-games, beat your best, then challenge your friends.</p>
-  <a class="btn" href="/download">Download now</a>
-  <small>Android. iPhone and Play Store versions are coming soon.</small>
+  <span class="btn off" role="button" aria-disabled="true">Coming soon</span>
+  <small>The Android app is on its way. Check back soon.</small>
   <footer><a href="/privacy">Privacy</a></footer>
 </main>
 </body>
